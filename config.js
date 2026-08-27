@@ -1,6 +1,1 @@
-// ============================================================
-// CONFIGURACIÓN — reemplazá estos dos valores por los de TU
-// proyecto de Supabase (los sacás en Project Settings > API).
-// ============================================================
-const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
-const SUPABASE_ANON_KEY = "TU_ANON_PUBLIC_KEY_ACA";
+ const SUPABASE_URL = "https://eobegoyhgwvoxzmpiefu.supabase.co"; const SUPABASE_ANON_KEY = "sb_publishable_cTuK2HzPciutlLN37edQnQ_exhjOK0p";
