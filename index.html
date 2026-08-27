@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mis Gastos</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Pantalla de login (se muestra si no hay sesión) ===== -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-title">🌿 Mis Gastos</div>
+      <p class="auth-sub">Ingresá con tu email para guardar tus datos.</p>
+      <input id="auth-email" type="email" placeholder="tu@email.com" />
+      <input id="auth-password" type="password" placeholder="Contraseña" />
+      <button id="auth-login-btn" class="btn-primary">Iniciar sesión</button>
+      <button id="auth-signup-btn" class="btn-secondary">Crear cuenta nueva</button>
+      <div id="auth-error" class="auth-error"></div>
+    </div>
+  </div>
+
+  <!-- ===== App principal (se muestra si hay sesión) ===== -->
+  <div id="app" class="app hidden">
+    <div class="topbar">
+      <span id="user-email" class="user-email"></span>
+      <button id="logout-btn" class="link-btn">Cerrar sesión</button>
+    </div>
+
+    <div class="month-header">
+      <button id="prev-month" aria-label="Mes anterior">‹</button>
+      <span id="month-label">—</span>
+      <button id="next-month" aria-label="Mes siguiente">›</button>
+    </div>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <!-- Balance -->
+    <div class="card balance-card">
+      <div class="toggle-group" id="view-toggle">
+        <button data-mode="confirmed" class="toggle-btn active">Confirmado</button>
+        <button data-mode="all" class="toggle-btn">Proyectado</button>
+      </div>
+      <div class="balance-label" id="balance-label">Te queda libre</div>
+      <div class="balance-amount" id="balance-amount">$0</div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="balance-row">
+        <span>Ingresos <b id="sum-income">$0</b></span>
+        <span>Gastos <b id="sum-expense">$0</b></span>
+      </div>
+      <div class="pending-row hidden" id="pending-row"></div>
+      <div class="pending-row hidden" id="contrib-row"></div>
+    </div>
+
+    <!-- Ingresos -->
+    <div class="section">
+      <div class="section-title">
+        <span>🌱 Ingresos del mes</span>
+        <span class="subtotal" id="income-subtotal"></span>
+      </div>
+      <div id="income-list"></div>
+      <div id="income-add-row" class="add-row"></div>
+    </div>
+
+    <!-- Gastos -->
+    <div class="section">
+      <div class="section-title">
+        <span>🍂 Gastos</span>
+        <span class="subtotal" id="expense-subtotal"></span>
+      </div>
+      <div id="expense-list"></div>
+      <div id="template-chips" class="chips"></div>
+      <div id="expense-add-row" class="add-row"></div>
+      <button id="copy-expenses-btn" class="link-copy-btn">↺ Copiar gastos del mes anterior</button>
+    </div>
+
+    <!-- Tarjeta -->
+    <div class="section">
+      <div class="section-title"><span>💳 Tarjeta</span><span class="subtotal" id="card-subtotal"></span></div>
+      <div id="card-list"></div>
+      <div id="card-add-row" class="add-row"></div>
+      <button id="copy-card-btn" class="link-copy-btn">↺ Copiar tarjeta del mes anterior (cuotas al día)</button>
+    </div>
+
+    <div class="divider"><span>🌼</span></div>
+
+    <!-- Metas de ahorro -->
+    <div class="section">
+      <div class="section-title"><span>🌼 Misiones de ahorro</span></div>
+      <div id="goals-list"></div>
+      <div id="goal-add-row" class="add-row"></div>
+    </div>
+
+    <!-- Exportar -->
+    <div class="section">
+      <div class="section-title"><span>⬇️ Exportar</span></div>
+      <button id="export-btn" class="btn-export">⬇️ Descargar planilla Excel</button>
+      <div class="export-note">Incluye ingresos, gastos, tarjeta y metas del mes</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
