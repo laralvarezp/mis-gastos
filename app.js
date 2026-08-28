@@ -6,7 +6,7 @@
 // por separado sin romper el resto.
 // ============================================================
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const TABLE = "budget_data";
 
 // ---------- 1) Helpers ----------
@@ -40,14 +40,14 @@ const emptyMonthData = () => ({ incomes: [], expenses: [], cardItems: [], goalCo
 
 // ---------- 2) Acceso a datos (Supabase) ----------
 async function dbGet(dataKey) {
-  const { data: rows, error } = await supabase.from(TABLE).select("data_value").eq("data_key", dataKey).maybeSingle();
+  const { data: rows, error } = await sb.from(TABLE).select("data_value").eq("data_key", dataKey).maybeSingle();
   if (error) throw error;
   return rows ? rows.data_value : null;
 }
 async function dbSet(dataKey, value) {
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
-  const { error } = await supabase.from(TABLE).upsert(
+  const { error } = await sb.from(TABLE).upsert(
     { user_id: user.id, data_key: dataKey, data_value: value, updated_at: new Date().toISOString() },
     { onConflict: "user_id,data_key" }
   );
@@ -511,7 +511,7 @@ function exportExcel() {
 // ---------- 6) Auth ----------
 document.getElementById("auth-login-btn").addEventListener("click", () => authAction("login"));
 document.getElementById("auth-signup-btn").addEventListener("click", () => authAction("signup"));
-document.getElementById("logout-btn").addEventListener("click", async () => { await supabase.auth.signOut(); });
+document.getElementById("logout-btn").addEventListener("click", async () => { await sb.auth.signOut(); });
 
 async function authAction(kind) {
   const email = document.getElementById("auth-email").value.trim();
@@ -520,8 +520,8 @@ async function authAction(kind) {
   errorEl.textContent = "";
   if (!email || !password) { errorEl.textContent = "Completá email y contraseña."; return; }
   const { error } = kind === "login"
-    ? await supabase.auth.signInWithPassword({ email, password })
-    : await supabase.auth.signUp({ email, password });
+    ? await sb.auth.signInWithPassword({ email, password })
+    : await sb.auth.signUp({ email, password });
   if (error) errorEl.textContent = error.message;
   else if (kind === "signup") errorEl.textContent = "Cuenta creada. Si pide confirmación, revisá tu email.";
 }
@@ -539,5 +539,5 @@ async function onAuthReady(session) {
   }
 }
 
-supabase.auth.onAuthStateChange((_event, session) => { onAuthReady(session); });
-supabase.auth.getSession().then(({ data: { session } }) => onAuthReady(session));
+sb.auth.onAuthStateChange((_event, session) => { onAuthReady(session); });
+sb.auth.getSession().then(({ data: { session } }) => onAuthReady(session));
